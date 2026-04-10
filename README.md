@@ -7,8 +7,9 @@
 Born from SSH'ing into a Mac from an iPhone (Termius + tmux + Tailscale). Coding agents have `/copy` to grab their output, but it lands on the remote machine's clipboard, not your phone. You're staring at text you can't select, on a device that can't paste, describing a screenshot in words like a caveman. This fixes that.
 
 ```
+you:   [screenshots an error in the browser, Cmd-Shift-4]
 you:   /paste fix this
-agent: [reads clipboard → sees your error screenshot → explains the fix]
+agent: [reads clipboard → exports the screenshot → looks at it → explains the fix]
 ```
 
 ### Works with
@@ -66,7 +67,7 @@ python3 clipboard.py save-image --output /tmp/clipboard.png  # Export image
 | You copied | Agent gets |
 |---|---|
 | Text, code, a URL, an error | The text, verbatim |
-| A screenshot | A PNG it can actually look at |
+| A screenshot (Cmd-Shift-4, CleanShot, etc.) | Exported to PNG, agent sees it visually (Claude is multimodal) |
 | A file in Finder | The file path (+ whether it's a directory) |
 | Nothing | Told the clipboard is empty |
 
@@ -97,7 +98,7 @@ Cmd-C (you copy something)
 ## FAQ
 
 **Why not just describe what I copied to the agent?**
-You can. This is faster and more accurate, especially for screenshots, stack traces, and large code blocks. And when you're SSH'd in from a phone, you often *can't* paste at all.
+You can. But try describing a browser error screenshot accurately. Or a 200-line stack trace. The agent sees the original, not your paraphrase. And when you're SSH'd in from a phone, you often *can't* paste at all.
 
 **What about Universal Clipboard (Apple Handoff)?**
 It works when it works. Which is about 60% of the time, and never when you need it. This reads the pasteboard on the machine the agent is running on. No Handoff required.
