@@ -7,7 +7,7 @@
 Born from SSH'ing into a Mac from an iPhone (Termius + tmux + Tailscale). Coding agents have `/copy` to grab their output, but it lands on the remote machine's clipboard, not your phone. You're staring at text you can't select, on a device that can't paste, describing a screenshot in words like a caveman. This fixes that.
 
 ```
-you:   [screenshots an error in the browser, Cmd-Shift-4]
+you:   [screenshots an error in the browser, Cmd-Shift-Ctrl-4]
 you:   /paste fix this
 agent: [reads clipboard → exports the screenshot → looks at it → explains the fix]
 ```
@@ -67,7 +67,7 @@ python3 clipboard.py save-image --output /tmp/clipboard.png  # Export image
 | You copied | Agent gets |
 |---|---|
 | Text, code, a URL, an error | The text, verbatim |
-| A screenshot (Cmd-Shift-4, CleanShot, etc.) | Exported to PNG, agent sees it visually (Claude is multimodal) |
+| A screenshot (Cmd-Shift-Ctrl-4, or CleanShot) | Exported to PNG, agent sees it visually (Claude is multimodal) |
 | A file in Finder | The file path (+ whether it's a directory) |
 | Nothing | Told the clipboard is empty |
 
