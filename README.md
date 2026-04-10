@@ -4,7 +4,7 @@
 
 **`Cmd-V` for AI agents.** Copy something, type `/paste`, your agent sees it. That's the whole thing.
 
-AI agents can read files, search codebases, and write entire applications — but they can't read your clipboard. You're sitting there with an error screenshot you just copied, explaining it in words like some kind of caveman. This fixes that.
+Born from SSH'ing into a Mac from an iPhone (Termius + tmux + Tailscale). Coding agents have `/copy` to grab their output, but it lands on the remote machine's clipboard, not your phone. You're staring at text you can't select, on a device that can't paste, describing a screenshot in words like a caveman. This fixes that.
 
 ```
 you:   /paste fix this
@@ -74,9 +74,9 @@ Detection order: text → image → file → empty. Text first because that's wh
 
 ## Requirements
 
-- **macOS** — this reads the native pasteboard via `pbpaste` and `osascript`
-- **Python 3** — already on your Mac
-- **pngpaste** — `brew install pngpaste` (only needed for image/screenshot paste)
+- macOS (reads the native pasteboard via `pbpaste` and `osascript`)
+- Python 3 (already on your Mac)
+- `brew install pngpaste` (only needed for image/screenshot paste)
 
 ## How it works
 
@@ -97,10 +97,13 @@ Cmd-C (you copy something)
 ## FAQ
 
 **Why not just describe what I copied to the agent?**
-You can. This is faster and more accurate. Especially for screenshots, stack traces, and large code blocks — the things you most often need an agent to look at.
+You can. This is faster and more accurate, especially for screenshots, stack traces, and large code blocks. And when you're SSH'd in from a phone, you often *can't* paste at all.
+
+**What about Universal Clipboard (Apple Handoff)?**
+It works when it works. Which is about 60% of the time, and never when you need it. This reads the pasteboard on the machine the agent is running on. No Handoff required.
 
 **Does this work on Linux/Windows?**
-Not yet. PRs welcome — `xclip`/`xsel` on Linux, `powershell Get-Clipboard` on Windows. The detection logic is the same, just different system commands.
+Not yet. PRs welcome. `xclip`/`xsel` on Linux, `powershell Get-Clipboard` on Windows. Same detection logic, different system commands.
 
 **Why a separate repo for 140 lines?**
 Because every agent needs this and nobody's built it yet. Also, 140 lines that work > 14,000 lines that don't.
