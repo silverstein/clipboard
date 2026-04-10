@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clipboard Paste"
+  short_description: "Read the current clipboard"
+  default_prompt: "Read the current macOS clipboard and use it appropriately for this task."
